@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced HTML5 Content & Forms</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        header, section, form {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+        }
+        video {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin: 20px 0;
+        }
+        form {
+            display: grid;
+            gap: 15px;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        legend {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #555;
+            padding: 0 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        /* Custom styles for validation */
+        input:invalid:focus {
+            border-color: red;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Enhanced HTML5 Content & Forms</h1>
+        <p>This page demonstrates the effective use of HTML5 elements for content organization, media embedding, and robust form creation with native validation.</p>
+    </header>
+
+    <section id="content-showcase">
+        <h2>Content Showcase: Lists, Tables, and Media</h2>
+
+        <article>
+            <h3>Organizing Information with Lists</h3>
+            <p>Here are some of our most popular services, presented in an unordered list:</p>
+            <ul>
+                <li>Web Design & Development</li>
+                <li>Digital Marketing Strategy</li>
+                <li>Search Engine Optimization (SEO)</li>
+                <li>Content Creation & Management</li>
+            </ul>
+
+            <p>Our project workflow follows these key steps, shown in an ordered list:</p>
+            <ol>
+                <li>Initial Client Consultation</li>
+                <li>Requirement Analysis & Planning</li>
+                <li>Design & Prototyping</li>
+                <li>Development & Testing</li>
+                <li>Deployment & Launch</li>
+                <li>Ongoing Maintenance & Support</li>
+            </ol>
+        </article>
+
+        <article>
+            <h3>Project Milestones Table</h3>
+            <p>The following table summarizes our recent project milestones and their completion status:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Milestone</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>E-commerce Redesign</td>
+                        <td>UX/UI Approval</td>
+                        <td>2025-07-01</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile App Launch</td>
+                        <td>Beta Testing</td>
+                        <td>2025-07-15</td>
+                        <td>In Progress</td>
+                    </tr>
+                    <tr>
+                        <td>Corporate Website</td>
+                        <td>Content Finalization</td>
+                        <td>2025-08-01</td>
+                        <td>Completed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article>
+            <h3>Embedded Media Content</h3>
+            <p>Watch this short introductory video about our company culture:</p>
+            <video controls>
+                <source src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                <source src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.webm" type="video/webm">
+                <p>Your browser doesn't support the video tag. Please consider updating to a modern browser.</p>
+            </video>
+
+            <p>This is an audio clip introducing our team:</p>
+            <audio controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+                <p>Your browser doesn't support the audio tag. You can still <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">download the audio</a>.</p>
+            </audio>
+        </article>
+    </section>
+
+    <form action="/submit-form" method="post" autocomplete="on">
+        <h2>Contact & Registration Form</h2>
+        <p>Please fill out this form to get in touch with us. All fields marked with an asterisk (*) are required.</p>
+
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="full-name" placeholder="John Doe" required>
+
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email-address" placeholder="you@example.com" required autocomplete="email">
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone-number" placeholder="123-456-7890" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}">
+            <small>Format: 123-456-7890</small>
+
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="user-password" required minlength="8" placeholder="Must be at least 8 characters">
+        </fieldset>
+
+        <fieldset>
+            <legend>Your Inquiry</legend>
+            <label for="topic">Topic of Inquiry *</label>
+            <select id="topic" name="inquiry-topic" required>
+                <option value="">-- Please select a topic --</option>
+                <option value="general-question">General Question</option>
+                <option value="support-request">Technical Support</option>
+                <option value="partnership">Partnership Opportunity</option>
+                <option value="feedback">Feedback</option>
+            </select>
+
+            <label for="message">Your Message *</label>
+            <textarea id="message" name="user-message" rows="5" required placeholder="Enter your message here..." minlength="20"></textarea>
+        </fieldset>
+
+        <fieldset>
+            <legend>Subscription & Preferences</legend>
+            <p>Please indicate your preferences:</p>
+
+            <div>
+                <label for="newsletter">
+                    <input type="checkbox" id="newsletter" name="subscribe-newsletter" checked>
+                    Subscribe to our newsletter
+                </label>
+            </div>
+
+            <p>Preferred Contact Method:</p>
+            <div>
+                <input type="radio" id="contact-email" name="contact-method" value="email" required>
+                <label for="contact-email">Email</label>
+
+                <input type="radio" id="contact-phone" name="contact-method" value="phone">
+                <label for="contact-phone">Phone</label>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Submit Form">
+    </form>
+
+</body>
+</html>
